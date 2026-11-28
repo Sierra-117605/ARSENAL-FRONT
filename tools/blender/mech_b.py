@@ -136,7 +136,7 @@ for s in [-1,1]:
 for i in range(3):
     torso.shell(STEEL, (-.55+i*.11,0,.32,.54,.18),(-.50+i*.11,0,.37,.56,.20))
 torso.narrow(.58)
-torso.deepen(1.34, .06)
+torso.deepen(.92, .03)
 torso.build(.045)
 
 hip = Part("Hip",(0,0,2.60))
@@ -144,7 +144,7 @@ hip.shell(DARK,(-.19,0,0,1,.7),(.19,0,0,.84,.6))
 for s in [-1,1]:
     hip.shell(ARMOR,(-.41,s*.46,.29,.34,.26),(-.10,s*.43,.26,.55,.44),(.14,s*.34,.17,.48,.45))
 hip.narrow(1.05)
-hip.deepen(1.26, .02)
+hip.deepen(1.08, .02)
 hip.build()
 
 def build_low_head():
@@ -265,13 +265,13 @@ for s, suffix in [(-1,"L"),(1,"R")]:
     shoulder = Part("Shoulder"+suffix,(s*0.95,0,3.54))
     shoulder.axle(DARK,-s*.23,0,0,.29,.83)
     shoulder.axle(STEEL,s*.18,0,0,.21,.10)
-    shoulder.shell(ARMOR,(-.21,s*.23,0,.63,.82),(.05,s*.20,.02,1.03,1.22),(.39,-s*.06,-.04,.68,.76),(.45,-s*.14,-.13,.45,.52))
+    shoulder.shell(ARMOR,(-.21,s*.23,0,.63,.66),(.05,s*.20,.02,1.03,.98),(.39,-s*.06,-.04,.68,.62),(.45,-s*.14,-.13,.45,.42))
     shoulder.shell(PALE,(-.27,s*.30,.08,.53,.73),(-.10,s*.34,.03,.72,.92),(-.045,s*.30,.01,.66,.88))
     # 肩の内側から上腕の中心まで下ろした軸受けで、肩と腕の空隙をつなぐ。
     shoulder.shell(DARK, (-.61,-s*.30,.0,.32,.37), (-.42,-s*.30,.0,.40,.47),
                    (-.13,-s*.22,-.02,.49,.54), (.02,-s*.18,-.03,.47,.51))
     shoulder.axle(STEEL,-s*.30,.0,-.42,.142,.42)
-    shoulder.narrow(.70)
+    shoulder.narrow(.66)
     shoulder.stretch(.80)
     shoulder.build(.04)
 
@@ -283,6 +283,7 @@ for s, suffix in [(-1,"L"),(1,"R")]:
     arm.shell(STEEL,(-.82,0,.05,.29,.30),(-.64,0,.07,.34,.34))
     arm.narrow(.90)
     arm.deepen(1.12)
+    arm.stretch(.82)
     arm.build()
 
     leg = Part("Leg"+suffix,(s*.50,0,1.21))
@@ -300,7 +301,7 @@ for s, suffix in [(-1,"L"),(1,"R")]:
                      (-.26,s*.04,.075,.58,.71,.115),(-.145,s*.04,-.015,.47,.46,.035))
     leg.axle(STEEL,s*.19,-.24,-.53,.066,.77,"z")
     leg.narrow(1.10)
-    leg.deepen(1.18)
+    leg.deepen(.84)
     leg.stretch(1.18)
     leg.build(.036)
 
@@ -314,7 +315,7 @@ for s, suffix in [(-1,"L"),(1,"R")]:
     foot.shell(ARMOR,(-.06,0,.12,.77,1.36),(.057,0,.14,.69,1.24),(.16,0,-.08,.48,.65))
     foot.shell(PALE,(-.035,0,.62,.57,.30),(.055,0,.57,.47,.29))
     foot.narrow(1.00)
-    foot.deepen(1.06)
+    foot.deepen(.74)
     foot.build(.024)
 
 pack = Part("BackPack",(0,-.90,3.16))

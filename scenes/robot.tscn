@@ -66,7 +66,7 @@ size = Vector3(1.4, 1.1, 0.6)
 size = Vector3(0.7, 0.55, 0.8)
 
 [sub_resource type="BoxShape3D" id="Shape_arm"]
-size = Vector3(0.62, 1.6, 1.05)
+size = Vector3(0.62, 1.35, 1.05)
 
 [sub_resource type="BoxShape3D" id="Shape_legs"]
 size = Vector3(1.9, 2.45, 1.45)

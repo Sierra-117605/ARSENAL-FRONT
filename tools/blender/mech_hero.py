@@ -395,7 +395,7 @@ def build_body():
     for i in range(3):
         torso.shell(STEEL, (-.60 + i * .12, 0, .30, .46, .16), (-.55 + i * .12, 0, .34, .48, .18))
     torso.narrow(.58)
-    torso.deepen(1.34, .06)
+    torso.deepen(.92, .03)
     torso.build(.045)
 
     # --- 腰：細く絞り、前と横に大きなスカート装甲 ---
@@ -415,7 +415,7 @@ def build_body():
         hip.axle(STEEL, s * .40, 0, -.30, .16, .34)
         hip.shell(ORANGE, (-.30, s * .60, .26, .10, .12), (-.24, s * .60, .26, .10, .12))
     hip.narrow(1.05)
-    hip.deepen(1.26, .02)
+    hip.deepen(1.08, .02)
     hip.build()
 
     for s, suffix in [(-1, "L"), (1, "R")]:
@@ -423,8 +423,8 @@ def build_body():
         shoulder = Part("Shoulder" + suffix, (s * 0.95, 0, 3.54))
         shoulder.axle(DARK, -s * .23, 0, 0, .30, .86)
         shoulder.axle(STEEL, s * .20, 0, 0, .22, .11)
-        shoulder.shell(ARMOR, (-.34, s * .18, 0, .60, .92), (.06, s * .20, .04, .96, 1.46),
-                       (.44, s * .06, -.02, .78, 1.16), (.66, -s * .10, -.14, .44, .64))
+        shoulder.shell(ARMOR, (-.34, s * .18, 0, .60, .74), (.06, s * .20, .04, .96, 1.16),
+                       (.44, s * .06, -.02, .78, .94), (.66, -s * .10, -.12, .44, .52))
         # 上面の段差。跳ね上がりの稜線をここで出す。
         shoulder.ridged_plate(PALE, (.12, s * .24, .16, .72, .86, .12),
                               (.40, s * .18, .10, .62, .74, .10),
@@ -435,21 +435,21 @@ def build_body():
         shoulder.axle(STEEL, -s * .30, 0, -.44, .150, .44)
         # 肩に載る跳躍ユニット（2026-11-29 開発者の指示。戦術機から取り出した「推進部が大質量」）。
         # 後ろへ長く伸ばし、末端に下向きのノズルを開ける。
-        shoulder.shell(ARMOR, (.30, s * .30, -.52, .52, .58), (.46, s * .32, -.70, .60, .74),
-                       (.52, s * .30, -1.02, .56, .66), (.40, s * .26, -1.22, .40, .44))
-        shoulder.ridged_plate(PALE, (.56, s * .30, -.74, .46, .56, .08),
-                              (.62, s * .28, -.96, .40, .48, .06))
+        shoulder.shell(ARMOR, (.30, s * .30, -.44, .52, .54), (.46, s * .32, -.58, .60, .68),
+                       (.52, s * .30, -.82, .56, .60), (.40, s * .26, -.98, .40, .40))
+        shoulder.ridged_plate(PALE, (.56, s * .30, -.62, .46, .52, .08),
+                              (.62, s * .28, -.78, .40, .44, .06))
         # ノズルのくぼみ。外筒から縁を回って内壁を奥へ戻す。
         rings = []
-        for y, radius in [(-1.06, .19), (-1.24, .24), (-1.42, .225),
-                          (-1.45, .205), (-1.45, .160), (-1.28, .112), (-1.24, .104)]:
+        for y, radius in [(-.86, .19), (-1.02, .24), (-1.18, .225),
+                          (-1.21, .205), (-1.21, .160), (-1.06, .112), (-1.02, .104)]:
             rings.append([(s * .30 + radius * cos(tau * i / 20), y,
                            .34 + radius * sin(tau * i / 20)) for i in range(20)])
         shoulder.loft(rings, STEEL)
         shoulder.slots[-1] = DARK
         # 推進剤の配管を肩の付け根へ戻す。
         shoulder.axle(DARK, s * .30, -.52, .04, .085, .46, "y")
-        shoulder.narrow(.70)
+        shoulder.narrow(.66)
         shoulder.stretch(.80)
         shoulder.build(.04)
 
@@ -470,6 +470,7 @@ def build_body():
             arm.shell(PALE, (-1.26, i * .10, .06, .07, .09), (-1.46, i * .11, .10, .06, .08))
         arm.narrow(.90)
         arm.deepen(1.12)
+        arm.stretch(.82)
         arm.build()
 
         # --- 脚：長く太く、膝の駆動部を見せる ---
@@ -496,7 +497,7 @@ def build_body():
         # すねの後ろの駆動軸は、厚くなった装甲の外縁に沿わせる。
         leg.axle(STEEL, s * .20, -.42, -.55, .070, .80, "z")
         leg.narrow(1.10)
-        leg.deepen(1.18)
+        leg.deepen(.84)
         leg.stretch(1.18)
         leg.build(.036)
 
@@ -512,7 +513,7 @@ def build_body():
                    (.18, 0, -.08, .48, .66))
         foot.shell(PALE, (-.03, 0, .68, .58, .32), (.06, 0, .62, .48, .30))
         foot.narrow(1.00)
-        foot.deepen(1.06)
+        foot.deepen(.74)
         foot.build(.024)
 
     # --- 背面の推進ユニットと、後方へ伸びる大きなブレード ---
@@ -536,10 +537,10 @@ def build_body():
         pack.loft(rings, STEEL)
         pack.slots[-1] = DARK
         # 肩越しに見える大きなブレード 2 枚。輪郭を後ろ側で大きく見せる。
-        pack.shell(PALE, (.26, s * .50, -.18, .40, .14), (.80, s * .62, -1.10, .28, .11),
-                   (1.26, s * .70, -2.00, .13, .07))
-        pack.shell(ARMOR, (.04, s * .38, -.30, .30, .12), (.52, s * .48, -1.16, .22, .09),
-                   (.88, s * .56, -1.90, .11, .06))
+        pack.shell(PALE, (.22, s * .50, -.16, .40, .14), (.56, s * .62, -.72, .28, .11),
+                   (.84, s * .70, -1.20, .14, .07))
+        pack.shell(ARMOR, (.02, s * .38, -.26, .30, .12), (.34, s * .48, -.74, .22, .09),
+                   (.56, s * .56, -1.12, .12, .06))
     pack.narrow(.85)
     pack.build()
 
