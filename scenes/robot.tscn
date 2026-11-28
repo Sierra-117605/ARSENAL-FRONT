@@ -93,11 +93,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, -0.1)
 shape = SubResource("Shape_head")
 
 [node name="HitArmL" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 2.92, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 2.8, 0)
 shape = SubResource("Shape_arm")
 
 [node name="HitArmR" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 2.92, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 2.8, 0)
 shape = SubResource("Shape_arm")
 
 [node name="HitLegs" type="CollisionShape3D" parent="."]
@@ -108,7 +108,7 @@ shape = SubResource("Shape_legs")
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
 [node name="LegPivotL" type="Node3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.42, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 2.42, 0)
 
 [node name="LegL" type="MeshInstance3D" parent="Visual/LegPivotL"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.135, 0)
@@ -121,7 +121,7 @@ mesh = SubResource("Mesh_foot")
 surface_material_override/0 = SubResource("Mat_frame")
 
 [node name="LegPivotR" type="Node3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.42, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 2.42, 0)
 
 [node name="LegR" type="MeshInstance3D" parent="Visual/LegPivotR"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.135, 0)
@@ -135,7 +135,7 @@ surface_material_override/0 = SubResource("Mat_frame")
 
 
 [node name="RearLegPivotL" type="Node3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.42, 1.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 2.42, 1.1)
 visible = false
 
 [node name="RearLegL" type="MeshInstance3D" parent="Visual/RearLegPivotL"]
@@ -149,7 +149,7 @@ mesh = SubResource("Mesh_foot")
 surface_material_override/0 = SubResource("Mat_frame")
 
 [node name="RearLegPivotR" type="Node3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.42, 1.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 2.42, 1.1)
 visible = false
 
 [node name="RearLegR" type="MeshInstance3D" parent="Visual/RearLegPivotR"]
@@ -188,22 +188,22 @@ mesh = SubResource("Mesh_visor")
 surface_material_override/0 = SubResource("Mat_visor")
 
 [node name="ShoulderL" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 3.54, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 3.38, 0)
 mesh = SubResource("Mesh_shoulder")
 surface_material_override/0 = SubResource("Mat_body")
 
 [node name="ShoulderR" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 3.54, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 3.38, 0)
 mesh = SubResource("Mesh_shoulder")
 surface_material_override/0 = SubResource("Mat_body")
 
 [node name="ArmL" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 2.92, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 2.8, 0)
 mesh = SubResource("Mesh_arm")
 surface_material_override/0 = SubResource("Mat_frame")
 
 [node name="ArmPivotR" type="Node3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 3.54, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 3.38, 0)
 
 [node name="ArmR" type="MeshInstance3D" parent="Visual/ArmPivotR"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.62, 0)

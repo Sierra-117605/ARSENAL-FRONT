@@ -262,7 +262,7 @@ else:
     build_head_option(args.head)
 
 for s, suffix in [(-1,"L"),(1,"R")]:
-    shoulder = Part("Shoulder"+suffix,(s*0.95,0,3.54))
+    shoulder = Part("Shoulder"+suffix,(s*0.88,0,3.38))
     shoulder.axle(DARK,-s*.23,0,0,.29,.83)
     shoulder.axle(STEEL,s*.18,0,0,.21,.10)
     shoulder.shell(ARMOR,(-.21,s*.23,0,.63,.66),(.05,s*.20,.02,1.03,.98),(.39,-s*.06,-.04,.68,.62),(.45,-s*.14,-.13,.45,.42))
@@ -272,10 +272,10 @@ for s, suffix in [(-1,"L"),(1,"R")]:
                    (-.13,-s*.22,-.02,.49,.54), (.02,-s*.18,-.03,.47,.51))
     shoulder.axle(STEEL,-s*.30,.0,-.42,.142,.42)
     shoulder.narrow(.66)
-    shoulder.stretch(.80)
+    shoulder.stretch(.66)
     shoulder.build(.04)
 
-    arm = Part("Arm"+suffix,(s*0.95,0,2.92))
+    arm = Part("Arm"+suffix,(s*0.86,0,2.80))
     arm.shell(DARK,(-.72,0,.02,.29,.33),(-.41,0,.02,.32,.36),(.63,0,0,.30,.30))
     arm.shell(ARMOR,(.11,0,.01,.29,.35),(.51,s*.04,0,.46,.48),(.66,s*.04,-.04,.40,.36))
     arm.axle(STEEL,0,0,.025,.16,.44)
@@ -286,7 +286,7 @@ for s, suffix in [(-1,"L"),(1,"R")]:
     arm.stretch(.82)
     arm.build()
 
-    leg = Part("Leg"+suffix,(s*.50,0,1.21))
+    leg = Part("Leg"+suffix,(s*.44,0,1.21))
     leg.shell(DARK,(-.94,0,-.03,.28,.37),(-.29,0,-.02,.40,.50),(.12,0,0,.31,.45),(.94,0,0,.42,.54))
     # 太ももは縦に長い一枚の折れ面。段差は外側に寄せて膝の境目を残す。
     leg.ridged_plate(ARMOR, (.12,0,.07,.40,.52,.035),(.54,s*.06,.04,.65,.73,.080),
@@ -305,7 +305,7 @@ for s, suffix in [(-1,"L"),(1,"R")]:
     leg.stretch(1.18)
     leg.build(.036)
 
-    foot = Part("Foot"+suffix,(s*.50,.15,.15))
+    foot = Part("Foot"+suffix,(s*.44,.15,.15))
     # 接地面を四分割し、暗い台座と溝を挟んで見分けられるようにする。
     foot.shell(DARK,(-.116,0,.07,.78,1.42),(-.05,0,.08,.8,1.42))
     for y, width, length in [(-.43, .56, .28), (-.11, .67, .20),
@@ -314,7 +314,7 @@ for s, suffix in [(-1,"L"),(1,"R")]:
                    (-.105, 0, y, width + .035, length + .035))
     foot.shell(ARMOR,(-.06,0,.12,.77,1.36),(.057,0,.14,.69,1.24),(.16,0,-.08,.48,.65))
     foot.shell(PALE,(-.035,0,.62,.57,.30),(.055,0,.57,.47,.29))
-    foot.narrow(1.00)
+    foot.narrow(.78)
     foot.deepen(.74)
     foot.build(.024)
 
@@ -329,7 +329,7 @@ for s in [-1,1]:
 pack.narrow(.85)
 pack.build()
 
-barrel = Part("Barrel",(0.95,.60,2.34))
+barrel = Part("Barrel",(0.95,.60,2.22))
 barrel.axle(DARK,0,0,0,.12,1.60,"z")
 barrel.shell(ARMOR,(-.29,0,0,.25,.29),(.37,0,0,.36,.40),(.78,0,0,.33,.37))
 barrel.axle(STEEL,0,0,-.62,.146,.25,"z")
