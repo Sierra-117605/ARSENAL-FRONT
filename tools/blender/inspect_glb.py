@@ -34,8 +34,9 @@ def studio():
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 12
     scene.cycles.use_denoising = True
-    scene.render.resolution_x = 360
-    scene.render.resolution_y = 500
+    # 長い背面ブレードの先も、横・真上・真下の検査画像に収める。
+    scene.render.resolution_x = 576
+    scene.render.resolution_y = 576
     world = bpy.data.worlds.new("Studio")
     scene.world = world
     world.use_nodes = True
@@ -50,7 +51,7 @@ def studio():
     bpy.ops.object.camera_add()
     camera = bpy.context.object
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = 5.6
+    camera.data.ortho_scale = 6.4
     scene.camera = camera
     return scene, camera
 
@@ -123,6 +124,10 @@ def main():
         bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
         body.scale = (scale, scale, scale)
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        # この下絵は顔が -Y 向き。検査する主役機の前方（+Y）に合わせる。
+        if args.glb.name == "hero_ref.glb":
+            body.rotation_mode = "XYZ"
+            body.rotation_euler.z += radians(180)
 
     if args.shots:
         scene, camera = studio()
