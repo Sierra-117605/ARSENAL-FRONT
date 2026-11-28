@@ -47,7 +47,9 @@ MAX_FACES = 120000      # 1 機の面数の上限（目安）
 MAX_BYTES = 2_000_000   # 1 機のファイルサイズの上限（SPEC は 1MB 目安、警告は 2MB で）
 MIN_SYMMETRY = 0.80     # 左右対称性の下限
 # 設計上かならず重なる組（Visor は顔の上に載る板、Barrel は腕に差し込む）
-OVERLAP_OK = {("Head", "Visor"), ("Head_hero", "Visor"), ("ArmR", "Barrel"), ("ArmL", "Barrel")}
+OVERLAP_OK = {("Head", "Visor"), ("Head_hero", "Visor"), ("ArmR", "Barrel"), ("ArmL", "Barrel"),
+              # 足は脚の下端に差し込む作りなので、箱の重なりは大きくて当たり前
+              ("LegL", "FootL"), ("LegR", "FootR")}
 
 findings = []
 

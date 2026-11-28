@@ -109,6 +109,10 @@ class Part:
         """部位の高さだけを伸ばす。脚を長くしてプロポーションを変えるために使う。"""
         self.vertices = [(x, y, z * factor) for x, y, z in self.vertices]
 
+    def deepen(self, factor, shift=0.0):
+        """部位の前後の厚みだけを増やす。真横から見て板に見えるのを防ぐ。"""
+        self.vertices = [(x, y * factor + shift, z) for x, y, z in self.vertices]
+
     def narrow(self, factor):
         """部位の横幅だけを絞る。前後の厚みは変えない。"""
         self.vertices = [(x * factor, y, z) for x, y, z in self.vertices]
@@ -356,9 +360,9 @@ def build_head():
     obj.name = "Head_hero"
     obj.data.name = "Head_hero"
     for vert in obj.data.vertices:
-        vert.co *= .505
+        vert.co *= .375
         vert.co.z += .140
-    obj.location = (0, .10, 3.76)
+    obj.location = (0, .10, 3.80)
     return obj
 
 
@@ -368,7 +372,7 @@ def build_head():
 
 def build_body():
     # --- 胴体：前へ大きく張り出した胸、中央に縦の稜線、細い腹 ---
-    torso = Part("Torso", (0, 0, 3.04))
+    torso = Part("Torso", (0, 0, 3.12))
     # 胸郭を背中側にも膨らませ、腹から鎖骨へ厚みが増す横顔を作る。
     torso.shell(DARK, (-.70, 0, -.04, .66, .64), (-.34, 0, -.07, .92, .92),
                 (.30, 0, -.09, 1.42, 1.18), (.62, 0, -.08, 1.06, .80))
@@ -391,10 +395,11 @@ def build_body():
     for i in range(3):
         torso.shell(STEEL, (-.60 + i * .12, 0, .30, .46, .16), (-.55 + i * .12, 0, .34, .48, .18))
     torso.narrow(.58)
+    torso.deepen(1.34, .06)
     torso.build(.045)
 
     # --- 腰：細く絞り、前と横に大きなスカート装甲 ---
-    hip = Part("Hip", (0, 0, 2.48))
+    hip = Part("Hip", (0, 0, 2.60))
     # 背面まで回る腰装甲。下端を絞って、股関節の後ろに段差を残す。
     hip.shell(DARK, (-.22, 0, -.08, .86, .78), (.20, 0, -.05, .74, .70))
     hip.shell(ARMOR, (-.34, 0, -.31, .65, .29), (-.14, 0, -.34, .93, .44),
@@ -410,11 +415,12 @@ def build_body():
         hip.axle(STEEL, s * .40, 0, -.30, .16, .34)
         hip.shell(ORANGE, (-.30, s * .60, .26, .10, .12), (-.24, s * .60, .26, .10, .12))
     hip.narrow(1.05)
+    hip.deepen(1.26, .02)
     hip.build()
 
     for s, suffix in [(-1, "L"), (1, "R")]:
         # --- 肩：量産機より一回り大きく、上へ跳ね上がる ---
-        shoulder = Part("Shoulder" + suffix, (s * 0.95, 0, 3.44))
+        shoulder = Part("Shoulder" + suffix, (s * 0.95, 0, 3.54))
         shoulder.axle(DARK, -s * .23, 0, 0, .30, .86)
         shoulder.axle(STEEL, s * .20, 0, 0, .22, .11)
         shoulder.shell(ARMOR, (-.34, s * .18, 0, .60, .92), (.06, s * .20, .04, .96, 1.46),
@@ -432,7 +438,7 @@ def build_body():
         shoulder.build(.04)
 
         # --- 腕：肘の円盤を見せ、前腕を角張らせる ---
-        arm = Part("Arm" + suffix, (s * 0.95, 0, 2.82))
+        arm = Part("Arm" + suffix, (s * 0.95, 0, 2.92))
         arm.shell(DARK, (-.80, 0, .02, .24, .28), (-.44, 0, .02, .26, .30), (.63, 0, 0, .26, .26))
         arm.shell(ARMOR, (-.70, s * .03, .05, .30, .34), (-.30, s * .05, .08, .40, .46),
                   (-.06, s * .04, .05, .34, .38))
@@ -447,10 +453,11 @@ def build_body():
         for i in (-1, 0, 1):
             arm.shell(PALE, (-1.26, i * .10, .06, .07, .09), (-1.46, i * .11, .10, .06, .08))
         arm.narrow(.90)
+        arm.deepen(1.12)
         arm.build()
 
         # --- 脚：長く太く、膝の駆動部を見せる ---
-        leg = Part("Leg" + suffix, (s * .50, 0, 1.14))
+        leg = Part("Leg" + suffix, (s * .50, 0, 1.21))
         leg.shell(DARK, (-.96, 0, -.03, .28, .37), (-.30, 0, -.02, .40, .50),
                   (.12, 0, 0, .32, .46), (.96, 0, 0, .44, .56))
         # 太もも。縦に長い一枚の折れ面。段差は外側に寄せる。
@@ -473,7 +480,8 @@ def build_body():
         # すねの後ろの駆動軸は、厚くなった装甲の外縁に沿わせる。
         leg.axle(STEEL, s * .20, -.42, -.55, .070, .80, "z")
         leg.narrow(1.10)
-        leg.stretch(1.11)
+        leg.deepen(1.18)
+        leg.stretch(1.18)
         leg.build(.036)
 
         # --- 足：つま先を前に長く伸ばす ---
@@ -488,10 +496,11 @@ def build_body():
                    (.18, 0, -.08, .48, .66))
         foot.shell(PALE, (-.03, 0, .68, .58, .32), (.06, 0, .62, .48, .30))
         foot.narrow(1.00)
+        foot.deepen(1.06)
         foot.build(.024)
 
     # --- 背面の推進ユニットと、後方へ伸びる大きなブレード ---
-    pack = Part("BackPack", (0, -.90, 3.08))
+    pack = Part("BackPack", (0, -.90, 3.16))
     pack.shell(DARK, (-.62, 0, 0, .72, .56), (.58, 0, 0, 1.02, .74))
     # ブレードの間に放熱器を置く。傾いた板の先と、奥の暗い隙間を交互に見せる。
     pack.shell(ARMOR, (-.42, 0, -.30, .56, .22), (-.31, 0, -.35, .72, .27),
@@ -519,7 +528,7 @@ def build_body():
     pack.build()
 
     # --- 武器（Godot 側が参照するので量産機と同じ作りで用意する）---
-    barrel = Part("Barrel", (0.95, .60, 2.24))
+    barrel = Part("Barrel", (0.95, .60, 2.34))
     barrel.axle(DARK, 0, 0, 0, .12, 1.60, "z")
     barrel.shell(ARMOR, (-.29, 0, 0, .25, .29), (.37, 0, 0, .36, .40), (.78, 0, 0, .33, .37))
     barrel.axle(STEEL, 0, 0, -.62, .146, .25, "z")
