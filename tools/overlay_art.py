@@ -40,6 +40,18 @@ def silhouette(path):
             if (abs(r - (lr + (rr - lr) * t)) + abs(g - (lg + (rg - lg) * t))
                     + abs(b - (lb + (rb - lb) * t))) > THRESHOLD:
                 mp[x, y] = 255
+    # 絵の内部に背景と似た明るさの所があると穴になる。
+    # 行ごとに「最も左の前景」から「最も右の前景」までを塗りつぶして外形にする。
+    mp = mask.load()
+    for y in range(h):
+        xs = [x for x in range(w) if mp[x, y] > 0]
+        if len(xs) < 2:
+            continue
+        # 点々としたノイズを拾わないよう、前景が少なすぎる行は飛ばす
+        if len(xs) < 4:
+            continue
+        for x in range(xs[0], xs[-1] + 1):
+            mp[x, y] = 255
     return mask.crop(mask.getbbox())
 
 
