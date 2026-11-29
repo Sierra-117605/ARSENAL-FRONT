@@ -40,19 +40,39 @@ def silhouette(path):
             if (abs(r - (lr + (rr - lr) * t)) + abs(g - (lg + (rg - lg) * t))
                     + abs(b - (lb + (rb - lb) * t))) > THRESHOLD:
                 mp[x, y] = 255
-    # 絵の内部に背景と似た明るさの所があると穴になる。
-    # 行ごとに「最も左の前景」から「最も右の前景」までを塗りつぶして外形にする。
+    # 絵の内部に背景と似た明るさの所があると穴になる。外形に直す。
+    # 行の端から端まで塗るとゴミ 1 画素で行全体が埋まるので、
+    # 「隙間が狭いものはつなぐ」→「最も長い一続きだけを残す」の順で処理する。
     mp = mask.load()
+    gap = max(3, w // 40)
     for y in range(h):
         xs = [x for x in range(w) if mp[x, y] > 0]
-        if len(xs) < 2:
-            continue
-        # 点々としたノイズを拾わないよう、前景が少なすぎる行は飛ばす
         if len(xs) < 4:
+            for x in xs:
+                mp[x, y] = 0
             continue
-        for x in range(xs[0], xs[-1] + 1):
-            mp[x, y] = 255
-    return mask.crop(mask.getbbox())
+        # 近い前景どうしをつなぐ
+        runs = []
+        start = prev = xs[0]
+        for x in xs[1:]:
+            if x - prev <= gap:
+                prev = x
+                continue
+            runs.append((start, prev))
+            start = prev = x
+        runs.append((start, prev))
+        # 短すぎる一続きはゴミとして捨てる（脚が 2 本に分かれる高さを壊さないため、
+        # 残ったものは全部使い、その外端から外端までを外形とする）
+        keep = [r for r in runs if r[1] - r[0] >= w * 0.025]
+        if not keep:
+            for x in xs:
+                mp[x, y] = 0
+            continue
+        left, right = keep[0][0], keep[-1][1]
+        for x in range(w):
+            mp[x, y] = 255 if left <= x <= right else 0
+    box = mask.getbbox()
+    return mask.crop(box) if box else mask
 
 
 def main():
